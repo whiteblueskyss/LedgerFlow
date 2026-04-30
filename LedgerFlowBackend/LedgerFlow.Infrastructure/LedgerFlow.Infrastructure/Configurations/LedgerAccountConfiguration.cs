@@ -13,21 +13,17 @@ public class LedgerAccountConfiguration : IEntityTypeConfiguration<LedgerAccount
             .IsRequired()
             .HasMaxLength(20);
 
-        builder.HasIndex(x => x.Code)
-            .IsUnique();
+        builder.HasIndex(x => x.Code).IsUnique();
 
         builder.Property(x => x.Name)
             .IsRequired()
             .HasMaxLength(150);
 
-        builder.Property(x => x.AccountType)
-            .IsRequired();
+        builder.Property(x => x.AccountType).IsRequired();
 
-        builder.Property(x => x.IsActive)
-            .IsRequired();
+        builder.Property(x => x.IsActive).IsRequired();
 
-        builder.Property(x => x.AllowManualEntry)
-            .IsRequired();
+        builder.Property(x => x.AllowManualEntry).IsRequired();
 
         builder.HasOne(x => x.ParentAccount)
             .WithMany(x => x.LedgerAccounts)

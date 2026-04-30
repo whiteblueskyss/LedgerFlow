@@ -1,7 +1,9 @@
-﻿public class LedgerAccount : AccountBase
+﻿using LedgerFlow.Domain.Entities;
+
+public class LedgerAccount : AccountBase
 {
     public Guid ParentAccountId { get; private set; }
-    public ParentAccount ParentAccount { get; private set; } = default!;
+    public ParentAccount ParentAccount { get; private set; }
 
     public bool AllowManualEntry { get; private set; }
 

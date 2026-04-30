@@ -14,7 +14,7 @@
         IsDeleted = false;
     }
 
-    public void MarkAsModified()
+    protected void MarkAsModified()
     {
         ModifiedAt = DateTime.UtcNow;
     }

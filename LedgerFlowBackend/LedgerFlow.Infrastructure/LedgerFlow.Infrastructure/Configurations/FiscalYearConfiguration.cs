@@ -13,20 +13,13 @@ public class FiscalYearConfiguration : IEntityTypeConfiguration<FiscalYear>
             .IsRequired()
             .HasMaxLength(50);
 
-        builder.Property(x => x.StartDate)
-            .IsRequired();
+        builder.Property(x => x.StartDate).IsRequired();
+        builder.Property(x => x.EndDate).IsRequired();
 
-        builder.Property(x => x.EndDate)
-            .IsRequired();
+        builder.Property(x => x.IsActive).IsRequired();
+        builder.Property(x => x.IsClosed).IsRequired();
 
-        builder.Property(x => x.IsActive)
-            .IsRequired();
-
-        builder.Property(x => x.IsClosed)
-            .IsRequired();
-
-        builder.HasIndex(x => x.Name)
-            .IsUnique();
+        builder.HasIndex(x => x.Name).IsUnique();
 
         builder.HasMany(x => x.Transactions)
             .WithOne(t => t.FiscalYear)

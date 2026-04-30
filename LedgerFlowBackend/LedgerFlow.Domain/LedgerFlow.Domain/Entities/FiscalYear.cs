@@ -1,6 +1,4 @@
-﻿using System.Transactions;
-
-public class FiscalYear : BaseEntity
+﻿public class FiscalYear : BaseEntity
 {
     public string Name { get; private set; } = default!;
     public DateTime StartDate { get; private set; }
@@ -15,11 +13,13 @@ public class FiscalYear : BaseEntity
 
     private FiscalYear() { }
 
-    public FiscalYear(string name, DateTime startDate, DateTime endDate)
+    public FiscalYear(string name, DateTime start, DateTime end)
     {
         Name = name;
-        StartDate = startDate;
-        EndDate = endDate;
+        StartDate = start;
+        EndDate = end;
+        IsActive = false;
+        IsClosed = false;
     }
 
     public void Activate() => IsActive = true;

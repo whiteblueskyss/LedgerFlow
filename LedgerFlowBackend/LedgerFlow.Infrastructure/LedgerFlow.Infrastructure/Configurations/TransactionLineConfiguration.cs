@@ -10,13 +10,15 @@ public class TransactionLineConfiguration : IEntityTypeConfiguration<Transaction
         builder.HasKey(x => x.Id);
 
         builder.Property(x => x.DebitAmount)
-            .HasColumnType("decimal(18,2)");
+            .HasColumnType("decimal(18,2)")
+            .IsRequired();
 
         builder.Property(x => x.CreditAmount)
-            .HasColumnType("decimal(18,2)");
+            .HasColumnType("decimal(18,2)")
+            .IsRequired();
 
         builder.HasOne(x => x.LedgerAccount)
-            .WithMany(a => a.TransactionLines)
+            .WithMany(x => x.TransactionLines)
             .HasForeignKey(x => x.LedgerAccountId)
             .OnDelete(DeleteBehavior.Restrict);
 

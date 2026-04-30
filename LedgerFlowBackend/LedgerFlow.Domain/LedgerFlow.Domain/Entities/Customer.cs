@@ -1,23 +1,21 @@
-﻿using System.Security.Principal;
-
-public class Customer : BaseEntity
+﻿public class Customer : BaseEntity
 {
     public string Name { get; private set; } = default!;
     public string? Email { get; private set; }
     public string? Phone { get; private set; }
     public string? Address { get; private set; }
 
-    public Guid AccountId { get; private set; }
-    public Account Account { get; private set; } = default!;
+    public Guid LedgerAccountId { get; private set; }
+    public LedgerAccount LedgerAccount { get; private set; } = default!;
 
     public bool IsActive { get; private set; }
 
     private Customer() { }
 
-    public Customer(string name, Guid accountId)
+    public Customer(string name, Guid ledgerAccountId)
     {
         Name = name;
-        AccountId = accountId;
+        LedgerAccountId = ledgerAccountId;
         IsActive = true;
     }
 }
